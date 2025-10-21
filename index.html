@@ -5,105 +5,123 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Blow-Out Cake</title>
 <style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:#f8f6f2;color:#222;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px}
-  .card{width:100%;max-width:760px;background:#fff;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
-  h1{margin:0 0 8px 0;font-size:20px}
-  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-  input[type="number"]{width:88px;padding:8px;border-radius:8px;border:1px solid #ddd}
-  button{padding:8px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer}
-  .cake-area{position:relative;min-height:300px;border-radius:10px;background:linear-gradient(180deg,#fff 0%,#fff 70%);display:flex;align-items:end;justify-content:center;padding:24px}
-  .cake{width:80%;height:180px;background:#f0b6b6;border-radius:12px 12px 8px 8px;position:relative;box-shadow:inset 0 -10px 20px rgba(0,0,0,.06)}
-  .candles{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;display:flex;gap:6px;flex-wrap:wrap;max-width:90%}
-  .candle{width:10px;height:48px;background:#f6e27d;border-radius:3px;position:relative;display:flex;align-items:flex-start;justify-content:center}
-  .wick{position:absolute;top:-6px;height:6px;width:2px;background:#222;border-radius:1px}
-  .flame{position:absolute;top:-24px;width:18px;height:24px;border-radius:0 50% 50% 50%;transform-origin:50% 90%;animation:flicker 220ms infinite;pointer-events:none}
-  .flame.inner{width:9px;height:13px;top:-18px;border-radius:50%}
-  .flame.on{background: radial-gradient(circle at 50% 30%, rgba(255,235,147,1) 0%, rgba(255,170,60,1) 60%);}
-  .flame.off{background:transparent;opacity:0;transition:opacity .4s}
-  @keyframes flicker{0%{transform:scale(1) translateY(0)}50%{transform:scale(.96) translateY(-1px)}100%{transform:scale(1) translateY(0)}}
-  .status{font-size:13px;color:#444}
-  .personal{margin-top:10px}
-  textarea{width:100%;min-height:64px;border-radius:8px;padding:8px;border:1px solid #ddd}
-  .controls small{display:block;color:#666;font-size:12px;margin-top:6px}
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+    margin: 0;
+    background: #f8f6f2;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+  }
+  .cake-container {
+    position: relative;
+    width: 80%;
+    max-width: 760px;
+    min-height: 300px;
+    margin-top: 30px;
+  }
+  .cake {
+    width: 100%;
+    height: 180px;
+    background: #f0b6b6;
+    border-radius: 12px 12px 8px 8px;
+    position: relative;
+    box-shadow: inset 0 -10px 20px rgba(0,0,0,.06);
+    margin-top: 100px;
+  }
+  .candles {
+    position: absolute;
+    bottom: 180px; /* aligns with top of cake */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 700px;
+  }
+  .candle {
+    width: 10px;
+    height: 48px;
+    background: #f6e27d;
+    border-radius: 3px;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .wick {
+    position: absolute;
+    top: -6px;
+    height: 6px;
+    width: 2px;
+    background: #222;
+    border-radius: 1px;
+  }
+  .flame {
+    position: absolute;
+    top: -24px;
+    width: 18px;
+    height: 24px;
+    border-radius: 0 50% 50% 50%;
+    transform-origin: 50% 90%;
+    animation: flicker 220ms infinite;
+  }
+  .flame.inner {
+    width: 9px;
+    height: 13px;
+    top: -18px;
+    border-radius: 50%;
+  }
+  .flame.on {
+    background: radial-gradient(circle at 50% 30%, rgba(255,235,147,1) 0%, rgba(255,170,60,1) 60%);
+  }
+  .flame.off {
+    background: transparent;
+    opacity: 0;
+    transition: opacity .4s;
+  }
+  @keyframes flicker{
+    0%{transform:scale(1) translateY(0)}
+    50%{transform:scale(.96) translateY(-1px)}
+    100%{transform:scale(1) translateY(0)}
+  }
+  .status {
+    font-size: 16px;
+    color: #444;
+    margin-top: 20px;
+  }
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Virtual Cake — blow into your mic to extinguish candles</h1>
+<h1>Happy Birthday! 🎉 Blow into your mic to extinguish the candles</h1>
 
-    <div class="controls">
-      <label>Number of candles:
-        <input id="numCandles" type="number" min="0" value="5">
-      </label>
-      <button id="setCandlesBtn">Set candles</button>
-      <button id="addBtn">+ Add 1</button>
-      <button id="removeBtn">− Remove 1</button>
-      <button id="startMic">Start mic & test</button>
-      <button id="resetBtn">Light all</button>
-      <div style="flex:1"></div>
-      <div class="status" id="micStatus">Mic: inactive</div>
-    </div>
+<div class="cake-container">
+  <div class="candles" id="candlesContainer"></div>
+  <div class="cake"></div>
+</div>
 
-    <div class="cake-area">
-      <div class="candles" id="candlesContainer" aria-hidden="false"></div>
-      <div class="cake" id="cake"></div>
-    </div>
-
-    <div class="personal">
-      <label>Message to birthday friend (appears above):</label>
-      <textarea id="message" placeholder="Happy Birthday!"></textarea>
-    </div>
-
-  </div>
+<div class="status" id="micStatus">Mic: inactive</div>
 
 <script>
   const container = document.getElementById('candlesContainer');
-  const numInput = document.getElementById('numCandles');
-  const setBtn = document.getElementById('setCandlesBtn');
-  const addBtn = document.getElementById('addBtn');
-  const removeBtn = document.getElementById('removeBtn');
-  const startMicBtn = document.getElementById('startMic');
-  const resetBtn = document.getElementById('resetBtn');
   const micStatus = document.getElementById('micStatus');
-
   let audioContext, analyser, source;
   let micStream;
-  let blowThreshold = 0.12; // tune if needed
+  let blowThreshold = 0.12;
   let isListening = false;
 
-  function makeCandle(id){
+  // create 25 candles
+  for(let i=0;i<25;i++){
     const el = document.createElement('div');
     el.className = 'candle';
-    el.dataset.id = id;
     el.innerHTML = '<div class="wick"></div><div class="flame on outer"></div><div class="flame inner on"></div>';
-    return el;
+    container.appendChild(el);
   }
 
-  function setCandles(n){
-    container.innerHTML = '';
-    for(let i=0;i<n;i++){
-      container.appendChild(makeCandle(i));
-    }
-  }
-
-  function addCandle(){
-    const id = container.children.length;
-    container.appendChild(makeCandle(id));
-  }
-  function removeCandle(){
-    if(container.lastElementChild) container.removeChild(container.lastElementChild);
-  }
-
-  setBtn.onclick = () => setCandles(Math.max(0,Math.floor(Number(numInput.value)||0)));
-  addBtn.onclick = addCandle;
-  removeBtn.onclick = removeCandle;
-  resetBtn.onclick = () => {
-    document.querySelectorAll('.flame').forEach(f => f.classList.remove('off'), f=>f.classList.add('on'));
-    // simpler: re-add on class
-    document.querySelectorAll('.flame').forEach(el => el.classList.replace('off','on'));
-  };
-
-  // Mic + analyser setup
+  // mic setup
   async function startMic(){
     if(isListening) return;
     try{
@@ -114,15 +132,13 @@
       analyser.fftSize = 512;
       source.connect(analyser);
       isListening = true;
-      micStatus.textContent = 'Mic: active — say "blow" or blow into mic';
+      micStatus.textContent = 'Mic: active — blow to extinguish candles!';
       listenLoop();
     }catch(err){
       console.error(err);
       micStatus.textContent = 'Mic: permission denied or not available';
     }
   }
-
-  startMicBtn.onclick = startMic;
 
   function getRMS(buf){
     let sum=0;
@@ -134,8 +150,7 @@
   function listenLoop(){
     const data = new Uint8Array(analyser.fftSize);
     analyser.getByteTimeDomainData(data);
-    const rms = getRMS(data); // 0..1
-    // detect a sudden loud spike
+    const rms = getRMS(data);
     if(rms > blowThreshold && (Date.now()-lastBlow) > 700){
       lastBlow = Date.now();
       extinguishCandles();
@@ -144,21 +159,18 @@
   }
 
   function extinguishCandles(){
-    // remove flame visuals (set .off)
     document.querySelectorAll('.flame.on').forEach(f => {
       f.classList.remove('on');
       f.classList.add('off');
     });
-    micStatus.textContent = 'Candles blown! 🎉';
+    micStatus.textContent = '🎉 Candles blown!';
   }
 
-  // initial default candles
-  setCandles(Number(numInput.value) || 5);
+  // start listening automatically when page loads
+  startMic();
 
-  // Accessibility tip: allow keyboard 'b' to simulate blow
-  window.addEventListener('keydown', e => { if(e.key === 'b'){ extinguishCandles(); }});
-
-  // Hint: You can tune blowThreshold if blow is not detected well on some devices.
+  // keyboard shortcut for testing: 'b' key
+  window.addEventListener('keydown', e => { if(e.key==='b'){ extinguishCandles(); } });
 </script>
 </body>
 </html>
